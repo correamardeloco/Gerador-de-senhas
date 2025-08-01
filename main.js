@@ -1,6 +1,8 @@
 const numeroSenha = document.querySelector('.parametro-senha__texto');
 let tamanhoSenha = 12;
 numeroSenha.textContent = tamanhoSenha;
+
+
 const letrasMaiusculas = 'ABCDEFGHIJKLMNOPQRSTUVXYWZ';
 const letrasMinusculas = 'abcdefghijklmnopqrstuvxywz';
 const numeros = '0123456789';
@@ -52,8 +54,11 @@ function geraSenha() {
     }
     let senha = '';
     for (let i = 0; i < tamanhoSenha; i++) {
+        
         let numeroAleatorio = Math.random() * alfabeto.length;
+        
         numeroAleatorio = Math.floor(numeroAleatorio);
+        
         senha = senha + alfabeto[numeroAleatorio];
     }
     campoSenha.value = senha;
@@ -62,6 +67,7 @@ function geraSenha() {
 
 function classificaSenha(){
     forcaSenha.classList.remove('fraca','media','forte');
+    
     if (tamanhoSenha > 11){
         forcaSenha.classList.add('forte');
     } else if (tamanhoSenha > 5 && tamanhoSenha < 12 ) {
